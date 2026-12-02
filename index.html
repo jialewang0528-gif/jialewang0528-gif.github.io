@@ -302,6 +302,7 @@ html.ready .portrait figcaption { animation: riseIn 300ms ease-out .7s backwards
 .reel-cat { color: var(--muted); }
 .reel-title { font: 400 clamp(36px, 4.6vw, 64px)/1 var(--serif); letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
 .reel-title em { font-style: italic; }
+@media (min-width: 761px) { .reel-title { white-space: nowrap; } }
 @media (hover: hover) and (pointer: fine) { .reel-title:hover { opacity: .75; } }
 .reel-desc { color: var(--muted); max-width: 44ch; }
 .reel-stats { color: var(--muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
@@ -482,7 +483,7 @@ html.js .projects#pvStore { display: none; }
 @media (min-width: 1100px) {
   .pgrid.pstrip { display: flex; gap: 12px; height: min(640px, 78vh); }
   .pstrip .pcard.feat { flex: 1 1 0; min-width: 0; min-height: 0; grid-template-columns: calc(var(--ew, 900px) * .42) calc(var(--ew, 900px) * .58); transition: flex-grow 500ms var(--ease-inout), box-shadow var(--dur-fast) ease-out; }
-  .pstrip .pcard.feat.on { flex-grow: 6.3; }
+  .pstrip .pcard.feat.on { flex-grow: 8.2; }
   @media (hover: hover) and (pointer: fine) { .pstrip .pcard.feat:hover { transform: none; } }
   .pstrip .pcard.flip .pc-art { order: 0; border-right: 0; border-left: 1px solid var(--line); }
   .pstrip .pcard.feat .pc-info { padding: var(--space-6); }
@@ -836,8 +837,8 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
 @media (prefers-reduced-motion: no-preference) {
   :is(.btn, .reel-tab, .reel-arrow, .pv-btn, .vtp-play, .vtp-start, .replay, .menu-btn):not(:disabled):active { scale: .96; }
 }
-/* ---------- Swap (project 04): card art + poster ---------- */
-/* ---------- Swap (05): coded cards rebuilt from the real app's CSS (core.css, today.css, money.css, deck.css).
+/* ---------- Swap (project 06): card art + poster ---------- */
+/* ---------- Swap (06): coded cards rebuilt from the real app's CSS (core.css, today.css, money.css, deck.css).
    Light app cards on the dark card art; every size is the app's rem value written as em, so one font-size scales it. ---------- */
 .pc-sw { --glow-c: rgba(228, 108, 53, .2);
   --sw-ink: #14162a; --sw-ink2: #4a4f66; --sw-ink3: #565c74; --sw-ink4: rgba(20, 22, 42, .38);
@@ -988,6 +989,38 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
   .pc-rho .ui3 { transform: translate(-32%, 6%) rotate(3deg); z-index: 2; }
   @media (hover: hover) and (pointer: fine) { .pcard:hover .pc-rho .ui3 { transform: translate(-32%, 6%) rotate(3deg); z-index: 2; } }
 }
+/* Coinbase CX Prototypes card: Coinbase blue and the deck's light blue */
+.pc-cb { --glow-c: rgba(0, 82, 255, .2); }
+.pc-cb .ui { width: 226px; }
+.pc-cb .ui.wide { width: 286px; }
+.pc-cb .ui-row b { font: 600 12px/18px var(--sans); color: #b3c8ff; }
+.pc-cb .ui-row span { font: 500 12px/18px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: -.02em; }
+.pc-cb .ui-big { color: #ebe8e1; }
+.cb-bar { height: 8px; border-radius: 4px; background: #222220; overflow: hidden; margin-bottom: 8px; }
+.cb-bar i { display: block; width: var(--w); height: 100%; background: #0052ff; }
+.cb-leg { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; line-height: 16px; }
+.cb-leg b { color: #ebe8e1; }
+.cb-graph { height: 112px; margin: 2px 0 4px; }
+.cb-graph text { font: 600 9px/1 var(--sans); fill: #a8a59e; }
+.cb-key { display: inline-block; width: 12px; height: 8px; border: 1.5px dotted #b3c8ff; border-radius: 2px; }
+.pc-cb .ui1 { transform: translate(-150%, -6%) rotate(-5deg); }
+.pc-cb .ui2 { transform: translate(-50%, -84%); z-index: 2; }
+.pc-cb .ui3 { transform: translate(48%, -14%) rotate(5deg); z-index: 3; }
+@media (hover: hover) and (pointer: fine) { .pcard:hover .pc-cb .ui1 { transform: translate(-156%, -8%) rotate(-7deg); } }
+@media (hover: hover) and (pointer: fine) { .pcard:hover .pc-cb .ui2 { transform: translate(-50%, -88%) scale(1.03); } }
+@media (hover: hover) and (pointer: fine) { .pcard:hover .pc-cb .ui3 { transform: translate(54%, -12%) rotate(7deg); } }
+@media (max-width: 640px) {
+  .pc-cb .ui1 { display: none; }
+  .pc-cb .ui2 { transform: translate(-50%, -96%) rotate(-2deg); z-index: 1; }
+  @media (hover: hover) and (pointer: fine) { .pcard:hover .pc-cb .ui2 { transform: translate(-50%, -96%) rotate(-2deg); z-index: 1; } }
+  .pc-cb .ui3 { transform: translate(-32%, 6%) rotate(3deg); z-index: 2; }
+  @media (hover: hover) and (pointer: fine) { .pcard:hover .pc-cb .ui3 { transform: translate(-32%, 6%) rotate(3deg); z-index: 2; } }
+}
+.cb-flow { fill: none; stroke: #ebe8e1; stroke-width: 3; stroke-dasharray: 100 100; animation: cbFlow 5s var(--ease-out) infinite; }
+.cb-flow.d2 { animation-delay: .25s; }
+@keyframes cbFlow { 0% { stroke-dashoffset: 100; } 45%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .cb-flow { animation: none; stroke-dasharray: none; } }
+.cb-note { margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
 .rho-lbl { font: 600 9px/1 var(--sans); letter-spacing: .14em; fill: #6e6c67; }
 .rho-date { font: 600 13px/1 var(--sans); letter-spacing: .08em; fill: #6af3d9; }
 .rho-move { stroke-dasharray: 100 100; animation: rhoMove 5s var(--ease-out) infinite; }
@@ -1194,17 +1227,50 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
           <span class="pc-cat caps-s">0&#x2192;1 feature &#xb7; NYU PM Club</span>
           <h3 class="pc-title">WHOOP Calendar <em>Sync</em></h3>
           <p class="pc-desc">Coaching that fits your real schedule.</p>
-          <span class="pc-stats caps-s"><b>14</b> screens <i></i> <b>7</b> pain points <i></i> <b>3</b> KPIs</span>
+          <span class="pc-stats caps-s"><b>900</b> app reviews <i></i> <b>7</b> pain points</span>
           <span class="btn btn-primary pc-go">Open project <span class="arr" aria-hidden="true">&#x2192;</span></span>
         </div>
         <div class="pc-art pc-phones" aria-hidden="true">
-          <img class="ph ph1" src="wh-p2.jpg" alt="" width="560" height="1218" loading="lazy">
-          <img class="ph ph3" src="wh-p6.jpg" alt="" width="560" height="1218" loading="lazy">
-          <img class="ph ph2" src="wh-p5.jpg" alt="" width="560" height="1218" loading="lazy">
+          <img class="ph ph1" src="wh-p2.jpg" alt="" width="804" height="1750" loading="lazy">
+          <img class="ph ph3" src="wh-p7.jpg" alt="" width="804" height="1750" loading="lazy">
+          <img class="ph ph2" src="wh-p5.jpg" alt="" width="804" height="1750" loading="lazy">
         </div>
       </a>
 
-      <a class="pcard feat flip" href="#project/rho" aria-label="Open Rho Pilot"><span class="pc-spine" aria-hidden="true"><span>Rho <em>Pilot</em></span></span>
+      <a class="pcard feat flip" href="#project/coinbase" aria-label="Open Coinbase CX Prototypes"><span class="pc-spine" aria-hidden="true"><span>Coinbase CX <em>Prototypes</em></span></span>
+        <div class="pc-info">
+          <span class="pc-cat caps-s">Fraud prevention &#xb7; NYU Blockchain &amp; Fintech</span>
+          <h3 class="pc-title">Coinbase CX <em>Prototypes</em></h3>
+          <p class="pc-desc">A contact lookup and an onchain trace for scam cases.</p>
+          <span class="pc-stats caps-s"><b>2</b> live prototypes <i></i> <b>1,034</b> test inputs</span>
+          <span class="btn btn-primary pc-go">Open project <span class="arr" aria-hidden="true">&#x2192;</span></span>
+        </div>
+        <div class="pc-art pc-ui pc-cb" aria-hidden="true">
+          <div class="ui-stage">
+            <div class="ui ui1">
+              <div class="ui-k">Lookalike check</div>
+              <div class="ui-row"><span>c0inbase-help</span><b>Flagged</b></div>
+              <div class="ui-row"><span>co-inbase-account</span><b>Flagged</b></div>
+              <div class="ui-row"><span>coinbsae-help</span><b>Flagged</b></div>
+            </div>
+            <div class="ui ui2 wide">
+              <div class="ui-k">Test lookalikes missed <span>of 1,034</span></div>
+              <div class="ui-big">902 &#x2192; 0</div>
+              <div class="cb-leg"><span>Before</span><b>902</b></div>
+              <div class="cb-bar"><i style="--w:87%"></i></div>
+              <div class="cb-leg"><span>After</span><b>0</b></div>
+              <div class="cb-bar"><i style="--w:0%"></i></div>
+            </div>
+            <div class="ui ui3">
+              <div class="ui-k">Trace <span>Training case</span></div>
+              <svg class="ui-chart cb-graph" viewBox="0 0 200 112"><path class="ui-draw" pathLength="100" d="M20 56H74" fill="none" stroke="#ebe8e1" stroke-width="1.5"/><path class="ui-draw d2" pathLength="100" d="M94 56C122 56 122 20 168 20" fill="none" stroke="#ebe8e1" stroke-width="1.5"/><path class="ui-draw d2" pathLength="100" d="M94 56H168" fill="none" stroke="#ebe8e1" stroke-width="1.5"/><path class="ui-draw d2" pathLength="100" d="M94 56C122 56 122 92 168 92" fill="none" stroke="#ebe8e1" stroke-width="1.5"/><circle cx="16" cy="56" r="8" fill="#0052ff"/><rect x="70" y="44" width="24" height="24" rx="6" fill="#141413" stroke="#b3c8ff" stroke-width="1.5" stroke-dasharray="2 3"/><circle cx="174" cy="20" r="6" fill="#141413" stroke="#a8a59e" stroke-width="1.5"/><circle cx="174" cy="56" r="6" fill="#141413" stroke="#a8a59e" stroke-width="1.5"/><circle cx="174" cy="92" r="6" fill="#141413" stroke="#a8a59e" stroke-width="1.5"/><text x="45" y="48" text-anchor="middle">2 ETH</text><text x="124" y="18" text-anchor="middle">0.7</text><text x="136" y="52" text-anchor="middle">0.7</text><text x="124" y="104" text-anchor="middle">0.55</text></svg>
+              <div class="ui-foot"><i class="cb-key"></i>Inferred: split to 3</div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="pcard feat" href="#project/rho" aria-label="Open Rho Pilot"><span class="pc-spine" aria-hidden="true"><span>Rho <em>Pilot</em></span></span>
         <div class="pc-info">
           <span class="pc-cat caps-s">AI feature &#xb7; NYU PMC &#xd7; Rho</span>
           <h3 class="pc-title">Rho <em>Pilot</em></h3>
@@ -1238,7 +1304,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
         </div>
       </a>
 
-      <a class="pcard feat" href="#project/cs2" aria-label="Open CS2 Integrity Watch"><span class="pc-spine" aria-hidden="true"><span>CS2 Integrity <em>Watch</em></span></span>
+      <a class="pcard feat flip" href="#project/cs2" aria-label="Open CS2 Integrity Watch"><span class="pc-spine" aria-hidden="true"><span>CS2 Integrity <em>Watch</em></span></span>
         <div class="pc-info">
           <span class="pc-cat caps-s">Machine learning &#xb7; IBM Z Datathon</span>
           <h3 class="pc-title">CS2 Integrity <em>Watch</em></h3>
@@ -1271,7 +1337,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
         </div>
       </a>
 
-      <a class="pcard feat flip" href="#project/veraitas" aria-label="Open Veraitas"><span class="pc-spine" aria-hidden="true"><span>Veraitas</span></span>
+      <a class="pcard feat" href="#project/veraitas" aria-label="Open Veraitas"><span class="pc-spine" aria-hidden="true"><span>Veraitas</span></span>
         <div class="pc-info">
           <span class="pc-cat caps-s">Fintech &#xb7; Tech@NYU Buildathon</span>
           <h3 class="pc-title">Veraitas</h3>
@@ -1305,7 +1371,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
         </div>
       </a>
 
-      <a class="pcard feat" href="#project/swap" aria-label="Open Swap"><span class="pc-spine" aria-hidden="true"><span>Swap</span></span>
+      <a class="pcard feat flip" href="#project/swap" aria-label="Open Swap"><span class="pc-spine" aria-hidden="true"><span>Swap</span></span>
         <div class="pc-info">
           <span class="pc-cat caps-s">Personal finance &#xb7; iPhone app</span>
           <h3 class="pc-title">Swap</h3>
@@ -1394,19 +1460,19 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
               <div><dt class="caps-s">Proposed solution</dt><dd>Connect a calendar so each check-in fits the member&#x2019;s schedule.</dd></div>
             </dl>
             <ol class="steps">
-              <li><span class="k caps-s">Research</span><div><b>Interviewed 10 members</b><span>Plus r/whoop, App Store and Google Play reviews.</span></div></li>
+              <li><span class="k caps-s">Research</span><div><b>Interviewed 10 members</b><span>Plus 900 app reviews and 100 r/whoop posts.</span></div></li>
               <li><span class="k caps-s">Synthesize</span><div><b>7 pain points</b><span>Scored on frequency, severity and business impact.</span></div></li>
-              <li><span class="k caps-s">Test</span><div><b>3 concept interviews</b><span>Members rated week-one connect 7, 10 and 8&#x2013;9 out of 10.</span></div></li>
-              <li><span class="k caps-s">Scope</span><div><b>Value vs. effort</b><span>Three MVP features. Travel mode and the bedtime block wait.</span></div></li>
-              <li><span class="k caps-s">Prototype</span><div><b>14-screen coded prototype</b><span>HTML, CSS and JavaScript, measured from WHOOP&#x2019;s real UI. Also in Figma.</span></div></li>
-              <li><span class="k caps-s">Privacy</span><div><b>Busy/free only by default</b><span>One read-only Google scope, <code>calendar.freebusy</code>. Event names ask for a second consent.</span></div></li>
-              <li><span class="k caps-s">Measure</span><div><b>3 KPIs</b><span>Connect rate, check-in action rate, 12-month renewal.</span></div></li>
+              <li><span class="k caps-s">Test</span><div><b>4 concept tests</b><span>Three members rated week-one connect 7, 10 and 8&#x2013;9 out of 10.</span></div></li>
+              <li><span class="k caps-s">Scope</span><div><b>Release 1: iPhone and Google Calendar</b><span>Six features. Busy-week mode and event names wait for Release 2.</span></div></li>
+              <li><span class="k caps-s">Prototype</span><div><b>Coded prototype</b><span>HTML, CSS and JavaScript, measured from WHOOP&#x2019;s real UI. Also in Figma.</span></div></li>
+              <li><span class="k caps-s">Privacy</span><div><b>Busy/free only by default</b><span>Event names are opt-in, in Release 2. A workout is added only when the member says yes.</span></div></li>
+              <li><span class="k caps-s">Measure</span><div><b>Workout added rate</b><span>Goal: 30% of opened check-ins. Guardrails: under 10% mute or disconnect within 30 days, sleep on changed nights no lower than the holdout.</span></div></li>
             </ol>
             <div class="tags"><span class="tag-k caps-s">Built with</span><span class="tag">Figma</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Google Calendar API</span><span class="tag">OAuth scopes</span></div>
             <div class="btns">
               <a class="btn btn-primary" href="whoop-prototype.html" target="_blank" rel="noopener">Try the prototype <span class="arr" aria-hidden="true">&#x2192;</span></a>
               <a class="btn" href="https://www.figma.com/design/kqPJ39HpBoekz8J89ct6rE/WHOOP-Calendar-Sync-Prototype?node-id=0-1" target="_blank" rel="noopener">Figma prototype <span class="arr" aria-hidden="true">&#x2192;</span></a>
-              <a class="btn" href="https://www.figma.com/deck/Y5J3QRvyXD6KsaMWPsHucJ" target="_blank" rel="noopener">Pitch deck <span class="arr" aria-hidden="true">&#x2192;</span></a>
+              <a class="btn" href="whoop-final-deck.pdf" target="_blank" rel="noopener">Final deck (PDF) <span class="arr" aria-hidden="true">&#x2192;</span></a>
             </div>
           </div>
           <div class="proj-more two">
@@ -1424,17 +1490,78 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
             </div>
             <div class="mock">
               <span class="caps-s muted">What members see</span>
-              <div class="notif"><span class="caps-s">WHOOP AI &#xb7; 7:02 AM</span><p>Busy 8 AM&#x2013;3 PM and recovery is 64%. 45 minutes of training after 3 PM fits your week.</p></div>
+              <div class="notif"><span class="caps-s">WHOOP AI &#xb7; 7:02 AM</span><p>You&#x2019;re busy until 3 PM and Recovery is 64%. Want a 45-minute session at 3:30?</p></div>
               <blockquote>Told to sleep at 7 PM on a Friday he had plans. He called it &#x201c;useless.&#x201d;<cite class="caps-s">Nick, WHOOP member</cite></blockquote>
             </div>
             </div>
           <div class="proj-more figs pitch">
-            <figure><img src="pitch-12.jpg" alt="Pitch MVP slide: calendar connect and morning check-in are quick wins, busy-week mode is the big bet, travel mode and bedtime block wait" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the pitch: the MVP on value vs. effort.</figcaption></figure>
-            <figure><img src="pitch-15.jpg" alt="Pitch KPI slide: adoption, satisfaction, revenue and a guardrail metric" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the pitch: connect, act, renew.</figcaption></figure>
+            <figure><img src="whoop-s11.jpg" alt="Final deck MVP slide: Release 1 is six features on iPhone and Google Calendar, busy-week mode and opt-in event names wait for Release 2" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the final deck: Release 1 and what waits.</figcaption></figure>
+            <figure><img src="whoop-s13.jpg" alt="Final deck OKR slide: workout added rate is the north star at 30% of opened check-ins, with mute or disconnect and sleep as guardrails" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the final deck: the north star and its guardrails.</figcaption></figure>
+          </div>
+          <div class="proj-more figs pitch">
+            <figure><img src="whoop-s04.jpg" alt="Final deck Try it slide: connect Google Calendar, busy days in My Memory, and a check-in that names a time" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the final deck: the feature in three screens.</figcaption></figure>
+            <figure><img src="whoop-s14.jpg" alt="Final deck business value slide: one renewal point is about $7.2M a year across all members, or $1.8M if only the 25% who connect move" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the final deck: what one renewal point is worth.</figcaption></figure>
           </div>
         </article>
 
-        <article class="proj" id="p-rho" data-n="02">
+        <article class="proj" id="p-cb" data-n="02">
+          <div class="float" role="img" aria-label="Coinbase CX Prototypes project poster">
+            <div class="sheet">
+              <div class="media">
+                <svg viewBox="0 0 200 250" aria-hidden="true">
+                  <path class="cb-flow" pathLength="100" d="M30 74H82"/>
+                  <path class="cb-flow d2" pathLength="100" d="M112 74C140 74 140 32 166 32"/>
+                  <path class="cb-flow d2" pathLength="100" d="M112 74H166"/>
+                  <path class="cb-flow d2" pathLength="100" d="M112 74C140 74 140 116 166 116"/>
+                  <circle cx="28" cy="74" r="13" fill="#0052ff"/>
+                  <rect x="82" y="59" width="30" height="30" rx="7" fill="#0f0f0e" stroke="#b3c8ff" stroke-width="2.5" stroke-dasharray="3 4"/>
+                  <circle cx="172" cy="32" r="8" fill="#0f0f0e" stroke="#6e6c67" stroke-width="3"/><circle cx="172" cy="74" r="8" fill="#0f0f0e" stroke="#6e6c67" stroke-width="3"/><circle cx="172" cy="116" r="8" fill="#0f0f0e" stroke="#6e6c67" stroke-width="3"/>
+                </svg>
+                <div class="poster"><small>NYU BnF</small>Coinbase<br>CX</div>
+              </div>
+              <div class="foot"><span>02 / Coinbase CX</span><span class="sw"><i style="background:#0052ff"></i><i style="background:#b3c8ff"></i><i style="background:#001a6f"></i></span></div>
+            </div>
+            <span class="sticker">Team project</span>
+          </div>
+          <div class="proj-body">
+            <h3>Coinbase CX <em>Prototypes</em></h3>
+            <dl class="tldr">
+              <div><dt class="caps-s">Problem</dt><dd>Scammers pose as Coinbase support, and caller ID, sender addresses and badges can all be faked.</dd></div>
+              <div><dt class="caps-s">Proposed solution</dt><dd>Our team at NYU Blockchain &amp; Fintech built two prototypes. Verify checks a contact against a reference list. Onchain Scam Graph traces Ethereum transfers for support specialists.</dd></div>
+            </dl>
+            <ol class="steps">
+              <li><span class="k caps-s">Insight</span><div><b>A simple lookup can make this worse</b><span>A scammer&#x2019;s call can display Coinbase&#x2019;s real number, so a match isn&#x2019;t proof.</span></div></li>
+              <li><span class="k caps-s">Verify</span><div><b>Every answer names its limit</b><span>Four answers. A match still doesn&#x2019;t confirm who contacted you.</span></div></li>
+              <li><span class="k caps-s">Attack</span><div><b>Test lookalikes missed: 902 &#x2192; 0 of 1,034</b><span>A red-team attacker generates imitations. The fix was built on these same inputs, so it can&#x2019;t tell us about new ones.</span></div></li>
+              <li><span class="k caps-s">Screenshot</span><div><b>89.3% of contacts read correctly</b><span>Where the answer depends on it. Held-out split, Chromium, November 29. The image stays on the device.</span></div></li>
+              <li><span class="k caps-s">Cut</span><div><b>AI message classifier left out</b><span>The best model caught all 20 scams but flagged 4 of 20 genuine messages, over our 10% limit. Second holdout, 40 messages.</span></div></li>
+              <li><span class="k caps-s">Scam Graph</span><div><b>Three kinds of evidence, no verdict</b><span>Observed, source-reported and inferred. Every branch says why it stopped.</span></div></li>
+              <li><span class="k caps-s">Check</span><div><b>0 wrong fields in 3,646 live records</b><span>From 15 real inputs, Etherscan path only. 8 of 9 public thefts traced to end points, one run, on the cases used for tuning.</span></div></li>
+              <li><span class="k caps-s">Limits</span><div><b>0 user sessions</b><span>Both studies are written and haven&#x2019;t run. Scam Graph only traces Ethereum.</span></div></li>
+            </ol>
+            <div class="tags"><span class="tag-k caps-s">Built with</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">Etherscan</span></div>
+            <div class="btns">
+              <a class="btn btn-primary" href="https://bnf-coinbase-cx.vercel.app/verify" target="_blank" rel="noopener">Try Verify <span class="arr" aria-hidden="true">&#x2192;</span></a>
+              <a class="btn" href="https://bnf-coinbase-cx.vercel.app/fraud-graph" target="_blank" rel="noopener">Try Scam Graph <span class="arr" aria-hidden="true">&#x2192;</span></a>
+              <a class="btn" href="coinbase-final-deck.pdf" target="_blank" rel="noopener">Final deck (PDF) <span class="arr" aria-hidden="true">&#x2192;</span></a>
+            </div>
+            <p class="cb-note">Student research prototypes. Not run by or affiliated with Coinbase.</p>
+          </div>
+          <div class="proj-more figs pitch">
+            <figure><img src="cb-p1.jpg" alt="Verify prototype: coinbase.com.secure-login.example returns We can&#x2019;t confirm this, because it is a different address from the one in the list" width="1600" height="1000" loading="lazy"><figcaption class="caps-s muted">Verify: a lookalike gets &#x201c;We can&#x2019;t confirm this.&#x201d;</figcaption></figure>
+            <figure><img src="cb-p2.jpg" alt="Scam Graph prototype: a fictional reported scam traced over three steps, with observed, source-reported and inferred evidence" width="1600" height="1000" loading="lazy"><figcaption class="caps-s muted">Scam Graph: a fictional training case, traced.</figcaption></figure>
+          </div>
+          <div class="proj-more figs pitch">
+            <figure><img src="cb-s06.jpg" alt="Final deck slide: every answer names its limit, four answers from in this prototype&#x2019;s list to we couldn&#x2019;t complete this check" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the deck: every answer names its limit.</figcaption></figure>
+            <figure><img src="cb-s16.jpg" alt="Final deck slide: every branch says why it stopped, from paste and trace to labels and specialist review" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the deck: every branch says why it stopped.</figcaption></figure>
+          </div>
+          <div class="proj-more figs pitch">
+            <figure><img src="cb-s14.jpg" alt="Final deck slide: a fictional training case traced over three steps, with observed, source-reported and inferred evidence" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the deck: a fictional training case.</figcaption></figure>
+            <figure><img src="cb-s17.jpg" alt="Final deck slide: 0 wrong fields in 3,646 live records, and 8 of 9 public thefts traced to end points on cases the rules were tuned on" width="1600" height="900" loading="lazy"><figcaption class="caps-s muted">From the deck: what we checked, with its limits.</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="proj" id="p-rho" data-n="03">
           <div class="float" role="img" aria-label="Rho Pilot project poster">
             <div class="sheet">
               <div class="media">
@@ -1449,7 +1576,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
                 </svg>
                 <div class="poster"><small>NYU PMC &#xd7; Rho</small>Rho<br>Pilot</div>
               </div>
-              <div class="foot"><span>02 / Rho Pilot</span><span class="sw"><i style="background:#6af3d9"></i><i style="background:#ebe8e1"></i><i style="background:#6e6c67"></i></span></div>
+              <div class="foot"><span>03 / Rho Pilot</span><span class="sw"><i style="background:#6af3d9"></i><i style="background:#ebe8e1"></i><i style="background:#6e6c67"></i></span></div>
             </div>
             <span class="sticker">AI feature</span>
           </div>
@@ -1484,7 +1611,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
           </div>
         </article>
 
-        <article class="proj" id="p-ibm" data-n="03">
+        <article class="proj" id="p-ibm" data-n="04">
           <div class="float" role="img" aria-label="CS2 Integrity Watch project poster">
             <div class="sheet">
               <div class="media">
@@ -1497,7 +1624,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
                 </svg>
                 <div class="poster"><small>IBM Z Datathon</small>CS2<br>Integrity<br>Watch</div>
               </div>
-              <div class="foot"><span>03 / CS2 Integrity Watch</span><span class="sw"><i style="background:#4f86ff"></i><i style="background:#f5a623"></i><i style="background:#ff5a4e"></i></span></div>
+              <div class="foot"><span>04 / CS2 Integrity Watch</span><span class="sw"><i style="background:#4f86ff"></i><i style="background:#f5a623"></i><i style="background:#ff5a4e"></i></span></div>
             </div>
             <span class="sticker">Machine learning</span>
           </div>
@@ -1530,7 +1657,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
           </div>
         </article>
 
-        <article class="proj" id="p-vt" data-n="04">
+        <article class="proj" id="p-vt" data-n="05">
           <div class="vt-demo">
             <div class="vtp paused" id="vtp">
               <div class="vtp-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="vtp-name">Veraitas</span><span class="vtp-len caps-s">0:47</span></div>
@@ -1574,7 +1701,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
                 </svg>
                 <div class="poster"><small>Tech@NYU Buildathon</small><span class="vt-wm">Veraitas</span></div>
               </div>
-              <div class="foot"><span>04 / Veraitas</span><span class="sw"><i style="background:#2ee68a"></i><i style="background:#ebe8e1"></i><i style="background:#ff4d5e"></i></span></div>
+              <div class="foot"><span>05 / Veraitas</span><span class="sw"><i style="background:#2ee68a"></i><i style="background:#ebe8e1"></i><i style="background:#ff4d5e"></i></span></div>
             </div>
             <span class="sticker">Fintech</span>
           </div>
@@ -1599,7 +1726,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
           </div>
         </article>
 
-        <article class="proj" id="p-swap" data-n="05">
+        <article class="proj" id="p-swap" data-n="06">
           <div class="float" role="img" aria-label="Swap project poster">
             <div class="sheet">
               <div class="media">
@@ -1615,7 +1742,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
                 </svg>
                 <div class="poster"><small>iPhone app</small>Swap</div>
               </div>
-              <div class="foot"><span>05 / Swap</span><span class="sw"><i style="background:#e46c35"></i><i style="background:#4a5fd8"></i><i style="background:#2e9e6a"></i></span></div>
+              <div class="foot"><span>06 / Swap</span><span class="sw"><i style="background:#e46c35"></i><i style="background:#4a5fd8"></i><i style="background:#2e9e6a"></i></span></div>
             </div>
             <span class="sticker">Personal finance</span>
           </div>
@@ -1747,7 +1874,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
 
 <div class="pv" id="pv" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="pvName" aria-hidden="true">
   <div class="pv-bar">
-    <span class="pv-idx caps-s" id="pvIdx">01 / 05</span>
+    <span class="pv-idx caps-s" id="pvIdx">01 / 06</span>
     <span class="pv-name" id="pvName">Project</span>
     <div class="pv-ctl">
       <button class="pv-btn" type="button" id="pvPrev" aria-label="Previous project">&#x2190;</button>
@@ -2372,14 +2499,16 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
       cards: [{ poster: 1 }, { src: "sw-p1.jpg", tall: 1, alt: "This week: what is left today and where the money goes, sample student" }, { src: "sw-p2.jpg", tall: 1, alt: "Food and getting around this week against the usual week, sample student" }, { src: "sw-p3.jpg", tall: 1, alt: "A swap card: subway to Thursday dinner, about $15 a week" }] },
     rho: { el: "p-rho", name: "Rho Pilot", title: "Rho <em>Pilot</em>", cat: "AI feature \u00b7 NYU PMC \u00d7 Rho", desc: "One date that tells a founder when to start raising.", stats: "<b>3</b> interviews <i></i> <b>4</b> pain points <i></i> Live prototype",
       cards: [{ poster: 1 }, { src: "rho-s01.jpg", alt: "Pitch deck title slide: Pilot, start raising by Apr 11, 2027, three months earlier than the plan" }, { src: "rho-s08.jpg", alt: "Pitch ideation: runway is lost the day a contract is signed, not the day money leaves" }, { src: "rho-01.jpg", alt: "Prototype: the raise-by date, start raising by mid-April 2027" }, { src: "rho-s10.jpg", alt: "Pitch solution: see, act and plan, one date built from what you have signed" }, { src: "rho-02.jpg", alt: "Prototype: a $60,000 HubSpot renewal, every option priced in days" }, { src: "rho-s12.jpg", alt: "Pitch MVP slide with the value-effort matrix" }, { src: "rho-03.jpg", alt: "Prototype: what it knows, what it won't guess, and who is in control" }, { src: "rho-s15.jpg", alt: "Pitch KPI slide: 80% of alerts lead to a founder action within 7 days" }] },
-    whoop: { el: "p-whoop", name: "WHOOP Calendar Sync", title: "WHOOP Calendar <em>Sync</em>", cat: "0\u21921 feature \u00b7 NYU PM Club", desc: "Coaching that fits your real schedule.", stats: "<b>14</b> screens <i></i> <b>7</b> pain points <i></i> <b>3</b> KPIs",
-      cards: [{ poster: 1 }, { src: "pitch-01.jpg", alt: "Pitch deck title slide: Calendar Sync for WHOOP" }, { src: "pitch-07.jpg", alt: "Pitch insight: members check WHOOP every day, but its advice does not fit their schedule" }, { src: "wh-p2.jpg", tall: 1, alt: "Google Calendar integration screen" }, { src: "wh-p5.jpg", tall: 1, alt: "Lock-screen check-in: early start today" }, { src: "wh-p6.jpg", tall: 1, alt: "WHOOP AI morning check-in that fits the schedule" }, { src: "pitch-12.jpg", alt: "Pitch MVP slide with the value-effort matrix" }, { src: "pitch-15.jpg", alt: "Pitch KPI slide" }] },
+    coinbase: { el: "p-cb", bg: "cb-bg.jpg", name: "Coinbase CX Prototypes", title: "Coinbase CX <em>Prototypes</em>", cat: "Fraud prevention \u00b7 NYU Blockchain & Fintech", desc: "A contact lookup and an onchain trace for scam cases.", stats: "<b>2</b> live prototypes <i></i> <b>1,034</b> test inputs",
+      cards: [{ poster: 1 }, { src: "cb-s04.jpg", alt: "Final deck: caller ID says Coinbase and the number is real" }, { src: "cb-p4.jpg", tall: 1, alt: "Verify prototype on a phone: a lookalike address returns We can\u2019t confirm this, with what to do now" }, { src: "cb-s06.jpg", alt: "Final deck: every answer names its limit" }, { src: "cb-p2.jpg", alt: "Scam Graph prototype: a fictional reported scam, traced over three steps" }, { src: "cb-s14.jpg", alt: "Final deck: three kinds of evidence, and no verdict" }, { src: "cb-s16.jpg", alt: "Final deck: every branch says why it stopped" }] },
+    whoop: { el: "p-whoop", name: "WHOOP Calendar Sync", title: "WHOOP Calendar <em>Sync</em>", cat: "0\u21921 feature \u00b7 NYU PM Club", desc: "Coaching that fits your real schedule.", stats: "<b>900</b> app reviews <i></i> <b>7</b> pain points",
+      cards: [{ poster: 1 }, { src: "whoop-s01.jpg", alt: "Final deck title slide: Calendar Sync for WHOOP" }, { src: "whoop-s06.jpg", alt: "Final deck pain points: data without direction is the root" }, { src: "wh-p2.jpg", tall: 1, alt: "Google Calendar integration screen" }, { src: "wh-p5.jpg", tall: 1, alt: "Lock-screen check-in: big day ahead" }, { src: "wh-p6.jpg", tall: 1, alt: "WHOOP AI check-in: the 45-minute workout is added to Google Calendar at 3:30 PM" }, { src: "whoop-s11.jpg", alt: "Final deck MVP and roadmap: six features in Release 1" }, { src: "whoop-s13.jpg", alt: "Final deck OKRs: workout added rate is the north star" }, { src: "whoop-s15.jpg", alt: "Final deck growth slide: three releases" }] },
     veraitas: { el: "p-vt", name: "Veraitas", title: "Veraitas", cat: "Fintech \u00b7 Tech@NYU Buildathon", desc: "Crypto trading, explained for beginners.", stats: "Claude agent <i></i> Live order book <i></i> True Markets API",
       cards: [{ poster: 1 }, { src: "vt-01.jpg", alt: "Portfolio with live profit and loss" }, { src: "vt-02.jpg", alt: "Live chart and order book" }, { src: "vt-04.jpg", alt: "Tap to explain" }, { src: "vt-06.jpg", alt: "Before you buy" }, { src: "vt-08.jpg", alt: "Veraitas Agent answer" }, { src: "vt-09.jpg", alt: "Swing Check" }] },
     cs2: { el: "p-ibm", name: "CS2 Integrity Watch", title: "CS2 Integrity <em>Watch</em>", cat: "Machine learning \u00b7 IBM Z Datathon", desc: "Flags possible match-fixing, round by round.", stats: "<b>42,009</b> rounds <i></i> Brier <b>0.178</b> <i></i> <b>9</b> ms per score",
       cards: [{ poster: 1 }, { src: "reel-cs-1.jpg", alt: "CS2 deck: the NOMERCY match-fixing case" }, { src: "reel-cs-2.jpg", alt: "CS2 deck: system architecture" }, { src: "reel-cs-3.jpg", alt: "CS2 deck: alert on the NOMERCY match" }, { src: "cs2-alert-high.jpg", alt: "Model vs market gap held for 12 rounds" }] }
   };
-  var ORDER = ["whoop", "rho", "cs2", "veraitas", "swap"];
+  var ORDER = ["whoop", "coinbase", "rho", "cs2", "veraitas", "swap"];
   var pv = document.getElementById("pv"), pvScroll = document.getElementById("pvScroll"), pvCase = document.getElementById("pvCase"), pvStore = document.getElementById("pvStore");
   var reel = document.getElementById("reel"), stage = document.getElementById("reelStage");
   var pvKey = null, pvReturn = null, rvRun = false, cards = [], N = 0, fCur = 0, fTarget = 0, lastSlide = -1, bgFlip = false;
@@ -2667,7 +2796,7 @@ footer { padding-block: var(--space-8) calc(var(--space-6) + env(safe-area-inset
   if (pStrip) {
     var pCards = Array.prototype.slice.call(pStrip.querySelectorAll(".pcard"));
     function pOpen(c) { pCards.forEach(function (k) { k.classList.toggle("on", k === c); }); }
-    function pMeasure() { var gaps = 12 * (pCards.length - 1); pStrip.style.setProperty("--ew", ((pStrip.clientWidth - gaps) * 6.3 / (6.3 + pCards.length - 1)).toFixed(1) + "px"); }
+    function pMeasure() { var gaps = 12 * (pCards.length - 1); pStrip.style.setProperty("--ew", ((pStrip.clientWidth - gaps) * 8.2 / (8.2 + pCards.length - 1)).toFixed(1) + "px"); }
     pCards.forEach(function (c) { c.addEventListener("mouseenter", function () { pOpen(c); }); c.addEventListener("mousemove", function () { if (!c.classList.contains("on")) pOpen(c); }); c.addEventListener("focus", function () { pOpen(c); }); });
     pOpen(pCards[0]); pMeasure(); window.addEventListener("resize", pMeasure);
   }

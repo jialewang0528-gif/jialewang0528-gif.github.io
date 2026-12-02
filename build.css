@@ -7,7 +7,8 @@
 
 /* =====================================================================
    1. Flood. One flat color per project, sampled from its real screens:
-      WHOOP    #ffde00  recovery yellow (wh-p6.jpg)          ink #0b0c0e
+      WHOOP    #ffde00  recovery yellow (wh-p7.jpg)          ink #0b0c0e
+      Coinbase #0052ff  Coinbase blue (the deck, the prototypes) ink #ffffff
       Veraitas #3dd186  bid green (vt-01.jpg, vt-03.jpg)     ink #0a0a0a
       Rho      #6af3d9  mint (rho-01.jpg, the prototype)      ink #0b0c0e
       CS2      #2c5471  market line (cs2-alert-*.jpg)        ink #f4f5f6
@@ -16,6 +17,7 @@
    ground (cards, project view, intro, cursor) keeps the page defaults.
    ===================================================================== */
 html[data-flood="whoop"] body { --flood: #ffde00; --flood-ink: #0b0c0e; --flood-m: 72%; }
+html[data-flood="coinbase"] body { --flood: #0052ff; --flood-ink: #ffffff; --flood-m: 90%; }
 html[data-flood="rho"] body { --flood: #6af3d9; --flood-ink: #0b0c0e; --flood-m: 74%; }
 html[data-flood="veraitas"] body { --flood: #3dd186; --flood-ink: #0a0a0a; --flood-m: 76%; }
 html[data-flood="cs2"] body { --flood: #2c5471; --flood-ink: #f4f5f6; --flood-m: 86%; }
