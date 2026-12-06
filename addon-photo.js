@@ -12,7 +12,7 @@
   var FILES = [[800, "addon-photo-800.webp"], [1600, "addon-photo-1600.webp"]];
   var base = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");
 
-  var hover = matchMedia("(hover: hover) and (pointer: fine)");
+  var hover = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)");
   var side = fig.parentNode.querySelector(".hero-side");
   var wide, pic, btn, state = 0 /* 0 idle, 1 loading, 2 ready */, open = false, want = false, timer = 0, lastPointer = "";
 

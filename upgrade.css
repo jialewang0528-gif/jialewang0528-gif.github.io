@@ -1,0 +1,343 @@
+/* =====================================================================
+   THE MIX (2026-12-05). Direction A is the base; parts of B and C are ported in.
+   Kept from A: everything below except the two things marked "replaced".
+   From B (sections 11, 12): project view backdrop (blurred, grained art) + the
+     depth-of-field scrim under the title; the 2x portrait (index.html srcset).
+     Not ported: hero haze, halftone, page grain, ground speckle, paper tooth.
+   From C (sections 13 to 15): per-letter name intro, the masked caps-word roll
+     (replaces A's roll), the clip-path wipe from the clicked card, the Lenis
+     reduced-motion gate (index.html). Not ported: strip bend, C's cursor, nav
+     roll, phone stack fade.
+   New (section 16, m- prefix): hero vertical rhythm now the buttons are gone.
+   Clashes resolved:
+   - Word roll: A's .a-l split + a-roll-in keyframes are gone; only C's .c-l roll
+     runs. A's one-line rule stays (nowrap + the fit in mock.js), so C's two-line
+     phone timing is dropped as well.
+   - Project view scrim: A's .reel-pin::after gradient is gone; B's .b-scrim is
+     the only scrim. B's .reel-info backing replaces A's "background: none".
+   - Project view clip-path: C's rule is the only one that sets it (the page's
+     own 300/500ms wipe is overridden, reduced motion falls back to its fade).
+   - Cursor: A's pill only. None of C's dot/hoop code is here.
+   - html.ready .focus: C's c-follow replaces the page's riseIn for the word line.
+   =====================================================================
+
+   Direction A, "Finish" (mock round, 2026-12-05)
+   Same site, award-level finish. No new effects: every rule below retunes
+   something that already exists. Linked last, so equal selectors win by order.
+
+   Plan (frontend-design pass, checked against BRIEF.md hard rules)
+   - Color: ground ladder #0f0f0e / #161615 / #1d1d1b / #262624, one ink
+     #ebe8e1 in three tiers (#ebe8e1 / #a3a098 / #87847e). Color stays inside
+     project art; the flood becomes a dark tint (audit gap 2, option B).
+   - Lines: one hairline .10, one strong .22, pills .28 -> .6 on hover,
+     hover ring .18 on cards. Nothing else draws a border.
+   - Type: Instrument Serif display on a 5-step scale, tracking set by size;
+     Schibsted UI at 400/500/600; 900 only in the two wordmarks.
+   - Depth: cards get a soft top highlight + a deep drop shadow instead of
+     a flat fill, so the strip and tiles sit above the ground.
+   - Motion: reveals 700ms, hover 150ms, layout 600ms, on his two eases.
+   - Rejected while planning: grain, glow, an accent color, a new cursor,
+     any new loop. They would be new effects, not finish.
+   ===================================================================== */
+
+:root {
+  /* ground ladder */
+  --a-g0: #0f0f0e; --a-g1: #161615; --a-g2: #1d1d1b; --a-g3: #262624;
+  /* one hairline system */
+  --a-line: rgba(235, 232, 225, .10);
+  --a-line-strong: rgba(235, 232, 225, .22);
+  --a-pill: rgba(235, 232, 225, .28);
+  --a-pill-hover: rgba(235, 232, 225, .6);
+  --a-ring: rgba(235, 232, 225, .18);
+  /* ink tiers from one ink */
+  --a-ink: #ebe8e1; --a-ink-2: #a3a098; --a-ink-3: #87847e;
+  /* display scale, tracking by size */
+  --a-d1: clamp(88px, 13vw, 200px);  --a-t1: -.035em;
+  --a-d2: clamp(56px, 7.2vw, 104px); --a-t2: -.025em;
+  --a-d3: clamp(36px, 4.2vw, 60px);  --a-t3: -.015em;
+  --a-d4: clamp(28px, 3vw, 36px);    --a-t4: -.015em;
+  --a-d5: 24px;                      --a-t5: 0em;
+  /* one motion system */
+  --a-reveal: 700ms; --a-hover: 150ms; --a-layout: 600ms;
+  /* card surface */
+  --a-card-bg: linear-gradient(180deg, var(--a-g2), var(--a-g1));
+  --a-card-shadow: inset 0 1px 0 rgba(235, 232, 225, .05), 0 0 0 1px var(--a-line), 0 40px 80px -40px rgba(0, 0, 0, .85);
+  --a-card-shadow-hover: inset 0 1px 0 rgba(235, 232, 225, .07), 0 0 0 1px var(--a-ring), 0 40px 80px -40px rgba(0, 0, 0, .85);
+
+  /* the page's own tokens, pointed at the new system */
+  --raised: var(--a-g2);
+  --moss: var(--a-g3);
+  --poster-bg: var(--a-g2);
+  --poster-dot: var(--a-g3);
+  --line: var(--a-line);
+  --line-strong: var(--a-line-strong);
+  --ink: var(--a-ink);
+  --muted: var(--a-ink-2);
+  --ghost: var(--a-ink-3);
+  --shadow-border: 0 0 0 1px var(--a-line);
+  --shadow-border-hover: 0 0 0 1px var(--a-ring);
+  --image-outline: var(--a-line);
+  --dur-fast: var(--a-hover);
+  --dur-base: var(--a-hover);
+  --dur-slow: var(--a-layout);
+}
+/* islands that re-declared the old greys and solid lines */
+.vtp, .pc-ui, .pc-phones, .lg {
+  --ink: var(--a-ink); --muted: var(--a-ink-2); --ghost: var(--a-ink-3);
+  --line: var(--a-line); --line-strong: var(--a-line-strong); --surface: var(--a-g0);
+}
+
+/* ---------- 1. surfaces: strip cards, spines, art wells ---------- */
+.pcard { background: var(--a-card-bg); box-shadow: var(--a-card-shadow); transition: box-shadow var(--a-hover) var(--ease-out), transform var(--a-hover) var(--ease-out); }
+.pcard:focus-visible { box-shadow: var(--a-card-shadow-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover { box-shadow: var(--a-card-shadow-hover); }
+  .pstrip .pcard:not(.on):hover { box-shadow: var(--a-card-shadow-hover); }
+}
+.pc-ui { background: radial-gradient(60% 70% at 50% 58%, var(--glow-c, rgba(46, 230, 138, .12)), transparent 70%), var(--a-g1); border-left-color: var(--a-line); }
+.pc-phones { background: radial-gradient(60% 70% at 55% 60%, rgba(61, 220, 132, .14), transparent 70%), var(--a-g1); border-left-color: var(--a-line); }
+.pc-screen { background: var(--a-g1); }
+.pcard.flip .pc-art, .pstrip .pcard.flip .pc-art { border-color: var(--a-line); }
+/* the art well sits a step below the card face: a hairline shadow at its top edge reads as a recess */
+.pc-art { box-shadow: inset 0 1px 0 rgba(0, 0, 0, .35); }
+
+/* strip opens on the layout curve */
+@media (min-width: 1100px) {
+  .pstrip .pcard.feat { transition: flex-grow var(--a-layout) var(--ease-inout), box-shadow var(--a-hover) var(--ease-out); }
+  .pc-spine span { font-size: var(--a-d4); letter-spacing: var(--a-t4); }
+}
+
+/* hover: the art lifts 6px, no scale anywhere (audit gap 11) */
+.pc-art > .ui-stage, .pc-phones > .ph { transition: transform 500ms var(--ease-out), translate var(--a-layout) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover .pc-art > .ui-stage, .pcard:hover .pc-phones > .ph { translate: 0 -6px; }
+  .pcard:hover .pc-cycle { transform: none; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+  .pcard.feat:hover .ph2 { transform: translate(-50%, -54%); }
+  .pcard:hover .pc-vt .ui2 { transform: translate(-50%, -50%); }
+  .pcard:hover .pc-cs .ui2 { transform: translate(-50%, -66%); }
+  .pcard:hover .pc-rho .ui2 { transform: translate(-50%, -88%); }
+  .pcard:hover .pc-cb .ui2 { transform: translate(-50%, -88%); }
+  .pcard:hover .pc-sw .sw-1 { transform: translate(-50%, -53%); }
+}
+
+/* ---------- 2. experience tiles ---------- */
+.lg { background: var(--a-card-bg); box-shadow: var(--a-card-shadow); transition: transform var(--a-hover) var(--ease-out), box-shadow var(--a-hover) var(--ease-out); }
+.lg:focus-visible { box-shadow: inset 0 1px 0 rgba(235, 232, 225, .07), 0 0 0 1px color-mix(in srgb, var(--c) 55%, var(--a-line)), 0 40px 80px -40px rgba(0, 0, 0, .85); }
+@media (hover: hover) and (pointer: fine) {
+  .lg:hover { box-shadow: inset 0 1px 0 rgba(235, 232, 225, .07), 0 0 0 1px color-mix(in srgb, var(--c) 55%, var(--a-line)), 0 40px 80px -40px rgba(0, 0, 0, .85); }
+}
+/* logos normalized: one cap height (40px desktop, 26px phone), one max width (190px), one resting opacity (.72) */
+.lg-mark { width: min(64%, 190px); height: 40px; opacity: .72; transition: transform var(--a-hover) var(--ease-out), opacity var(--a-hover) ease; }
+.lg-svg, .lg-img { max-height: 40px; max-width: 190px; }
+.lg-ms { font-size: min(10.5cqw, 26px); }
+.lg-ms img { width: 1.5em; height: 1.5em; }
+.lg:focus-visible .lg-mark { transform: translate(-50%, calc(-50% - 12px)); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .lg:hover .lg-mark { transform: translate(-50%, calc(-50% - 12px)); opacity: 1; } }
+.lg-meta { transition: opacity var(--a-hover) var(--ease-out), transform var(--a-hover) var(--ease-out); }
+@media (max-width: 480px) { .lg-mark { height: 26px; } .lg-svg, .lg-img { max-height: 26px; } .lg-ms { font-size: min(10.5cqw, 17px); } }
+
+/* ---------- 3. hairlines and pills ---------- */
+.btn { border-color: var(--a-pill); transition: background-color var(--a-hover) ease, color var(--a-hover) ease, border-color var(--a-hover) ease, transform var(--a-hover) var(--ease-out), scale 150ms ease-out; }
+.btn-primary { border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.btn-primary):hover { background: transparent; color: var(--ink); border-color: var(--a-pill-hover); }
+  .pv-btn:hover, .reel-arrow:hover { background: transparent; color: var(--ink); border-color: var(--a-pill-hover); }
+  .reel-skip:hover { border-color: var(--a-pill-hover); }
+}
+.pv-btn, .reel-arrow, .reel-skip, .state, .soon { border-color: var(--a-pill); transition: background-color var(--a-hover) ease, color var(--a-hover) ease, border-color var(--a-hover) ease, scale 150ms ease-out; }
+.reel-tabs { border-color: var(--a-line); }
+.reel-arrow:disabled { border-color: var(--a-line); }
+.live { box-shadow: inset 0 0 0 1px var(--a-line); }
+.frame img, .rc img, .figs img { outline-color: var(--a-line); }
+.vtp-chrome, .vtp-bar { border-color: var(--a-line); background: var(--a-g1); }
+.vtp-segs { background: var(--a-g1); }
+.vtp-play { border-color: var(--a-pill); }
+.slot { border-color: var(--a-line-strong); }
+
+/* ---------- 4. ink tiers: two-tone lines, one tier down for context ---------- */
+.pc-cat, .reel-cat, .xp-years, .about-facts dt, .c-row > span:first-child, .pv-foot .muted { color: var(--a-ink-3); }
+.pc-desc, .reel-desc, .pc-stats, .reel-stats, .xp-role { color: var(--a-ink-2); }
+.pc-stats b, .reel-stats b, .xp-role b { color: var(--a-ink); }
+.pc-stats i, .reel-stats i { background: var(--a-ink-3); }
+
+/* ---------- 5. display scale ---------- */
+.sh h2 { font-size: var(--a-d2); letter-spacing: var(--a-t2); }
+.contact h2 { font-size: var(--a-d1); letter-spacing: var(--a-t1); }
+.pc-title, .pcard.feat .pc-title, .pstrip .pcard.feat .pc-title { font-size: var(--a-d3); letter-spacing: var(--a-t3); }
+.reel-title, .proj h3 { font-size: var(--a-d3); letter-spacing: var(--a-t3); }
+.pv-nextlink, .vtp-end b { font-size: var(--a-d2); letter-spacing: var(--a-t2); }
+.xp-co { font-size: var(--a-d4); letter-spacing: var(--a-t4); }
+.c-val { font-size: clamp(22px, 3vw, 36px); letter-spacing: var(--a-t4); }
+@media (max-width: 640px) { .c-val { letter-spacing: 0; } }
+.pv-name, .mock blockquote { font-size: var(--a-d5); letter-spacing: var(--a-t5); }
+
+/* About: one treatment. Was Schibsted 700 54px with a Serif italic 59.4px name inside it.
+   Now the whole line is the display serif at d3; the name keeps its italic, same size, same family. */
+.fill { font: 400 var(--a-d3)/1.04 var(--serif); letter-spacing: var(--a-t3); max-width: 24ch; }
+.fill em { font: inherit; font-style: italic; letter-spacing: inherit; }
+.caret { width: 2px; }
+/* site-polish / web-design-guidelines: no widows in running text */
+.fill, .pc-desc, .xp-line, .reel-desc, .sh p { text-wrap: pretty; }
+
+/* ---------- 6. hero ---------- */
+/* the frame sits on the 32px gutter: 1px line at .14, a 10px mat, no foil sheen */
+.portrait.big { padding: 0; }
+.portrait.big .frame { border: 1px solid rgba(235, 232, 225, .14); padding: 10px; }
+.portrait.big .frame::after { content: none; animation: none; }
+.portrait figcaption { padding: var(--space-3) 0 0; }
+/* phone: the frame spans the gutter too, so frame, caption, name and word share one left edge */
+@media (max-width: 900px) { .portrait.big { max-width: none; justify-self: stretch; } }
+/* the caps word. Layout only here (A's rule: one line at every width, mock.js fits the size);
+   the roll itself is C's, in section 14. A's own .a-l roll was removed so only one runs. */
+.focus-word { white-space: nowrap; height: 1.05em; min-height: 0; overflow: hidden; font-size: var(--a-rot-fs, clamp(34px, 4.6vw, 76px)); letter-spacing: -.015em; }
+.focus-word .rot-w { white-space: pre; }
+@media (max-width: 900px) {
+  .focus-word { white-space: nowrap; height: 1.05em; min-height: 0; font-size: var(--a-rot-fs, clamp(30px, 9vw, 52px)); }
+}
+
+/* ---------- 7. cursor pill: offset +20/+20, flips away from titles (mock.js) ---------- */
+.ring.label { margin: 20px 0 0 20px; transition: scale var(--a-hover) var(--ease-out), border-color var(--a-hover) ease, background-color var(--a-hover) ease, opacity var(--a-hover) ease, transform var(--a-hover) var(--ease-out); }
+.ring.label.a-fx { transform: translateX(calc(-100% - 40px)); }
+.ring.label.a-fy { transform: translateY(calc(-100% - 40px)); }
+.ring.label.a-fx.a-fy { transform: translate(calc(-100% - 40px), calc(-100% - 40px)); }
+
+/* ---------- 8. motion system ---------- */
+.rv { transform: translateY(18px); transition: opacity var(--a-reveal) var(--ease-out), transform var(--a-reveal) var(--ease-out), filter var(--a-reveal) var(--ease-out); transition-delay: calc(var(--d, 0) * 60ms); }
+.rv.in { transform: none; }
+.rv-clip { transition: clip-path var(--a-reveal) var(--ease-out); }
+.cr { transform: translateY(18px); transition: opacity var(--a-reveal) var(--ease-out), transform var(--a-reveal) var(--ease-out), filter var(--a-reveal) var(--ease-out); }
+.split.in .cr { transform: none; }
+.nav-links a, .foot-row a, .mw-link { transition-duration: var(--a-hover); }
+.float, .resume-img { transition: transform var(--a-hover) var(--ease-out); }
+
+/* ---------- 9. small fixes ---------- */
+/* phone: Schibsted tabular figures, so the 1 never reads as an l */
+span.c-val { font-family: var(--sans); font-weight: 400; font-size: clamp(20px, 2.5vw, 30px); letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1.25; }
+/* Projects gets the same 160 of air as every other section */
+@media (min-width: 641px) { #work { padding-top: var(--space-10); } }
+/* project view: one counter, one arrow pair. The scrim is B's now (section 12). */
+.pv-idx { display: none; }
+@media (min-width: 761px) { #pvPrev, #pvNext { display: none; } }
+@media (min-width: 1100px) { .pv .rc:not(.poster):not(.tall) { width: min(50vw, 720px); } }
+
+/* ---------- 10. the flood, tinted (audit gap 2, option B) ----------
+   His per-project colors stay, as a 14% oklab tint of the near-black ground. The ink stays light,
+   the nav and the browser chrome stay #0f0f0e. mock.js tints the color layer itself. */
+html[data-flood] body {
+  --surface: color-mix(in oklab, var(--flood) 14%, var(--a-g0));
+  --raised: var(--a-g2); --moss: var(--a-g3);
+  --line: var(--a-line); --line-strong: var(--a-line-strong);
+  --ink: var(--a-ink); --muted: var(--a-ink-2); --ghost: var(--a-ink-3);
+  --volt: var(--a-ink); --on-volt: var(--a-g0); --volt-text: var(--a-ink);
+  --dot: rgba(235, 232, 225, .45);
+  /* the tint lifts the ground, so the third tier steps up to the second to stay above 4.5:1 (4.0 on the WHOOP tint) */
+  --a-ink-3: var(--a-ink-2);
+}
+html[data-flood] .pcard, html[data-flood] .pv, html[data-flood] .curtain, html[data-flood] .ring {
+  --surface: var(--a-g0); --raised: var(--a-g2); --moss: var(--a-g3); --line: var(--a-line); --line-strong: var(--a-line-strong);
+  --a-ink-3: #87847e;
+  --ink: var(--a-ink); --muted: var(--a-ink-2); --ghost: var(--a-ink-3); --volt: var(--a-ink); --on-volt: var(--a-g0); --volt-text: var(--a-ink);
+}
+html[data-flood] .nav { background: var(--a-g0); }
+html[data-flood] .ring { border-color: var(--a-line-strong); }
+html[data-flood] .ring.big { border-color: var(--a-ink); }
+html[data-flood] .sbx-q { color: var(--a-ink-2); }
+html[data-flood] .sbx-w { color: var(--a-ink); }
+html[data-flood] .pcard:focus-visible { outline-color: var(--a-ink); }
+
+/* =====================================================================
+   From Direction B, "Film": project view only
+   ===================================================================== */
+:root {
+  --b-ground-rgb: 15, 15, 14;
+  --b-surface-ground: #0f0f0e;
+  --b-tex-grain: url("b-grain.png");
+  --b-pv-blur: 40px;
+  --b-pv-opacity: .4;
+  --b-pv-grain: .2;
+  --b-scrim: linear-gradient(to bottom, rgba(var(--b-ground-rgb), 0), rgba(var(--b-ground-rgb), .5) 45%, rgba(var(--b-ground-rgb), .78));
+}
+/* ---------- 11. project view backdrop: full-screen blurred art with its own grain ---------- */
+.pv .reel-pin { background: var(--b-surface-ground); }
+.pv .reel-bg { inset: 0; }
+.pv .reel-bg img { left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.15); filter: blur(var(--b-pv-blur)) saturate(1.1) brightness(.5); }
+.pv .reel-bg img.on { opacity: var(--b-pv-opacity); }
+.pv .reel-bg::after { content: ""; position: absolute; inset: 0; background: var(--b-tex-grain) 0 0 / 256px 256px repeat; mix-blend-mode: overlay; opacity: var(--b-pv-grain); }
+/* ---------- 12. depth-of-field scrim: blurs and darkens the phones under the title ---------- */
+.b-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 150; pointer-events: none; background: var(--b-scrim);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 42%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 42%); }
+.pv .reel-info { background: radial-gradient(closest-side, rgba(var(--b-ground-rgb), .55), rgba(var(--b-ground-rgb), 0)); }
+@media (max-width: 760px) {
+  :root { --b-pv-blur: 28px; }
+  .b-scrim { height: 52%; }
+  .pv .reel-info { background: linear-gradient(to bottom, transparent, rgba(var(--b-ground-rgb), .6) 44px); }
+}
+
+/* =====================================================================
+   From Direction C, "Motion": name intro, word roll, project wipe
+   ===================================================================== */
+:root { --c-ease-rise: cubic-bezier(.16, 1, .3, 1); --c-ease-wipe: cubic-bezier(.76, 0, .24, 1); }
+
+/* ---------- 13. name intro: letters rise out of their line mask once the curtain has cleared ---------- */
+html.ready:not(.c-name-go) #heroName .ch { animation: none; transform: translateY(140%); }
+html.c-name-go #heroName .ch { animation: c-rise 650ms var(--c-ease-rise) var(--c-d, 0ms) backwards; }
+@keyframes c-rise { from { transform: translateY(140%); } }
+/* the word line waits for the name, then follows. It is the last thing in (no hero buttons). */
+html.ready:not(.c-name-go) .hero-side .focus { animation: none; opacity: 0; }
+html.c-name-go .hero-side .focus { animation: c-follow 500ms var(--c-ease-rise) var(--c-follow, 1000ms) backwards; }
+@keyframes c-follow { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- 14. caps word: masked line roll (the only roll) ----------
+   Out: up to -110%, 420ms (.77,0,.175,1), 14ms a letter. In: from 110%, 600ms, starts 240ms after the swap.
+   One line at every width (A's fit), so the same timing runs on phones. */
+#rot .rot-w { opacity: 1; transition: none; }
+.c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.c-wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+.c-l { display: inline-block; }
+#rot .rot-w:not(.on) .c-l { transform: translateY(-110%); transition: transform 420ms cubic-bezier(.77, 0, .175, 1) calc(var(--i) * 14ms); }
+#rot .rot-w.on .c-l { animation: c-word-in 600ms var(--ease-out) calc(240ms + var(--i) * 14ms) backwards; }
+#rot .rot-w.c-still .c-l { animation: none; }
+/* the visitor scrubbing the word: same roll, quicker, nothing to wait for */
+.focus.driven #rot .rot-w.on .c-l { animation-duration: 320ms; animation-delay: calc(var(--i) * 8ms); }
+/* off screen: no roll at all, the word just swaps */
+#rot.c-off .c-l { animation: none !important; transition: none !important; }
+@keyframes c-word-in { from { transform: translateY(110%); } }
+
+/* ---------- 15. project open: wipe from the clicked card, and back into it on close ---------- */
+.pv { --c-t: 100%; --c-r: 0px; --c-b: 0px; --c-l: 0px; --c-rad: 0px;
+  clip-path: inset(var(--c-t) var(--c-r) var(--c-b) var(--c-l) round var(--c-rad));
+  transition: clip-path 700ms var(--c-ease-wipe), visibility 0s linear 700ms; }
+.pv.open { clip-path: inset(0 0 0 0 round 0px); transition: clip-path 700ms var(--c-ease-wipe), visibility 0s; }
+/* mix (m-): a closed view takes no clicks, whatever its children set for themselves */
+.pv:not(.open), .pv:not(.open) * { pointer-events: none !important; }
+
+/* =====================================================================
+   New in the mix
+   ===================================================================== */
+/* ---------- 16. hero rhythm, now the buttons are gone ----------
+   Before: the name block hung from the frame's bottom edge with 200px of nothing above it, and the hero kept
+   its own 64px under the caption on top of the next section's 160, so 254px sat under the word line.
+   Now: (a) the hero ends at the caption, so hero -> Projects is the same 160 (96 on phones) as every section;
+   (b) beside the portrait, the name block is centred on the frame, with equal air above the name and under
+   the word line; (c) stacked (900 and under), portrait -> name gets the same 32 as name -> word line, and the
+   30px caption offset that only made sense side by side is dropped. The portrait itself is untouched. */
+:root { --m-hero-cap: 30px; }
+.hero { padding-bottom: 0; }
+@media (min-width: 901px) {
+  .hero-side { align-self: stretch; align-content: center; padding-bottom: var(--m-hero-cap); }
+}
+@media (max-width: 900px) {
+  .hero-main { gap: var(--space-6); }
+  .hero-side { padding-bottom: 0; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pv, .pv.open { clip-path: none; }
+  html.ready:not(.c-name-go) .hero-side .focus { opacity: 1; }
+  html.ready:not(.c-name-go) #heroName .ch { transform: none; }
+}
